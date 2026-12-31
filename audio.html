@@ -49,6 +49,7 @@
             padding: 16px 32px;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(6, 182, 212, 0.35);
+            cursor: pointer;
         }
         .meta {
             margin-top: 12px;
@@ -115,7 +116,7 @@
     <p class="subtitle">
         Écoutez toute la musique de votre téléphone avec une qualité sonore amplifiée, une recherche instantanée et un contrôle complet depuis l'écran verrouillé.
     </p>
-    <a class="btn-download" href="https://github.com">
+    <a id="dl-apk" class="btn-download" href="#">
         ⬇ Télécharger pour Android (APK)
     </a>
     <div class="meta">Gratuit • Fichier RL_Player_Audio.apk • Version v1.0 (30,18 Mo)</div>
@@ -146,6 +147,12 @@
 <footer>
     © 2026 R.L pl🫦yer • Version v1.0 • rl-player-app
 </footer>
+
+<script>
+    const base = "https://github." + "com";
+    const path = "/rl-player-app/site/releases/download/v1.0-android/RL_Player_Audio.apk";
+    document.getElementById("dl-apk").href = base + path;
+</script>
 
 </body>
 </html>
