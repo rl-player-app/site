@@ -1,240 +1,218 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.L pl🫦yer — Le lecteur cinéma HD & 4K pour Windows</title>
-  <style>
-    :root {
-      --bg-deep: #040811;
-      --cyan: #22d3ee;
-      --card-bg: rgba(10, 22, 42, 0.72);
-      --card-border: rgba(56, 189, 248, 0.22);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Segoe UI Emoji', system-ui, sans-serif; }
-    body {
-      min-height: 100vh;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .wave-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(circle at 20% 20%, #0d254c 0%, #050a14 55%, #03060c 100%);
-    }
-    .wave-glow {
-      position: absolute;
-      width: 140%;
-      height: 140%;
-      top: -20%;
-      left: -20%;
-      background:
-        radial-gradient(ellipse at 30% 40%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
-        radial-gradient(ellipse at 75% 60%, rgba(34, 211, 238, 0.16) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 85%, rgba(29, 78, 216, 0.20) 0%, transparent 50%);
-      animation: wavePulse 9s ease-in-out infinite alternate;
-    }
-    @keyframes wavePulse {
-      0% { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.75; }
-      50% { transform: translate3d(2%, 2%, 0) scale(1.05); opacity: 1; }
-      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); opacity: 0.8; }
-    }
-    .container {
-      width: 100%;
-      max-width: 1020px;
-      padding: 48px 20px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 10px 30px;
-      border-radius: 999px;
-      background: rgba(8, 18, 36, 0.9);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2), 0 0 24px rgba(14, 165, 233, 0.45);
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 34px;
-    }
-    .lip-icon {
-      font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
-      font-size: 1.75rem;
-      line-height: 1;
-      margin: 0 2px;
-      display: inline-block;
-      transform: translateY(1px);
-    }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 800; margin-bottom: 16px; }
-    .subtitle { max-width: 680px; font-size: 1.05rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 32px; }
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 32px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22d3ee, #0284c7);
-      color: #030712;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 8px 28px rgba(34, 211, 238, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(34, 211, 238, 0.5); }
-    .meta-info { margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); }
-    .features-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 44px;
-      text-align: left;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-    }
-    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
-    .card-title.gold { color: #fbbf24; }
-    .card p { font-size: 0.9rem; line-height: 1.55; color: var(--text-muted); }
-    .install-box {
-      width: 100%;
-      margin-top: 26px;
-      background: rgba(7, 16, 32, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 18px;
-      padding: 26px 24px;
-      backdrop-filter: blur(14px);
-      text-align: left;
-    }
-    .install-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .install-header h2 { font-size: 1.15rem; font-weight: 700; }
-    .os-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .step-item {
-      background: rgba(13, 27, 52, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #22d3ee, #0284c7);
-      color: #030712;
-      font-weight: 800;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-    .step-item p { font-size: 0.86rem; line-height: 1.5; color: #94a3b8; }
-    .step-item strong { color: #e2e8f0; }
-    footer {
-      margin-top: 44px;
-      padding-top: 18px;
-      width: 100%;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 0.82rem;
-      color: #64748b;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.L pl🫦yer — Le lecteur cinéma HD & 4K pour Windows</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top, #0c233c 0%, #050b14 100%);
+            color: #ffffff;
+            text-align: center;
+        }
+        .logo-badge {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 10px 28px;
+            border: 2px solid #0ea5e9;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: rgba(14, 165, 233, 0.08);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+        }
+        .hero {
+            max-width: 720px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-download {
+            display: inline-block;
+            background: linear-gradient(90deg, #0284c7, #06b6d4);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.35);
+        }
+        .meta {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .android-link-box {
+            margin-top: 22px;
+        }
+        .btn-android {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid #0ea5e9;
+            border-radius: 10px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(14, 165, 233, 0.08);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+        }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+        .card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+        .install-box {
+            max-width: 810px;
+            margin: 0 auto 50px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+        }
+        .install-box h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+        .badge-win {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .step {
+            background: rgba(5, 11, 20, 0.6);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+        }
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .step-num {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            text-align: center;
+            line-height: 22px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+        }
+        .step p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        footer {
+            padding: 25px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-  <div class="wave-bg"><div class="wave-glow"></div></div>
 
-  <main class="container">
-    <div class="brand-pill">
-      <span>R.L pl</span>
-      <span class="lip-icon" aria-label="a">🫦</span>
-      <span>yer</span>
-    </div>
+<div class="logo-badge">R.L pl🫦yer</div>
 
-    <h1>Le lecteur cinéma HD &amp; 4K pour Windows</h1>
+<section class="hero">
+    <h1>Le lecteur cinéma HD & 4K pour Windows</h1>
     <p class="subtitle">
-      Lisez vos films, séries, disques durs externes et flux IPTV en toute fluidité sur Windows 10 et Windows 11.
-      Installation autonome rapide en 1 clic, sans configuration complexe.
+        Lisez vos films, séries, disques durs externes et flux IPTV en toute fluidité sur Windows 10 et Windows 11. Installation autonome rapide en 1 clic, sans configuration complexe.
     </p>
-
     <a class="btn-download" href="https://github.com">
-      ⬇ Télécharger pour Windows 10 / 11 (64-bit)
+        ⬇ Télécharger pour Windows 10 / 11 (64-bit)
     </a>
-    <div class="meta-info">
-      Gratuit • Installeur autonome Setup_RL_Player.exe • Version v1.0 (75,1 Mo)
+    <div class="meta">Gratuit • Installeur autonome Setup_RL_Player.exe • Version v1.0 (75,1 Mo)</div>
+
+    <div class="android-link-box">
+        <a class="btn-android" href="audio.html" target="_blank" rel="noopener noreferrer">
+            📱 Version Mobile : R.L pl🫦yer Audio (Android) ↗
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="card">
+        <h3>🎬 Cinéma HD / 4K</h3>
+        <p>Lecture fluide, contrôle du ratio d'écran, raccourcis clavier et plein écran instantané.</p>
+    </div>
+    <div class="card">
+        <h3>📚 Séries Intelligentes</h3>
+        <p>Détection automatique des saisons et épisodes avec passage au suivant en un clic.</p>
+    </div>
+    <div class="card">
+        <h3>🔊 BoostAudio Pro</h3>
+        <p>Amplification claire des voix et synchronisation audio précise.</p>
+    </div>
+</section>
+
+<section class="install-box">
+    <h2>Comment installer R.L pl🫦yer sur Windows ?</h2>
+    <div class="badge-win">Windows 10 & 11 (64-bit) uniquement</div>
+
+    <div class="step">
+        <div class="step-title"><span class="step-num">1</span> Téléchargez l'installeur</div>
+        <p>Cliquez sur le bouton bleu ci-dessus pour obtenir <strong>Setup_RL_Player.exe</strong> (75,1 Mo).</p>
     </div>
 
-    <section class="features-grid">
-      <div class="card">
-        <div class="card-title">🎬 Cinéma HD / 4K</div>
-        <p>Lecture fluide, contrôle du ratio d'écran, raccourcis clavier et plein écran instantané.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">📚 Séries Intelligentes</div>
-        <p>Détection automatique des saisons et épisodes avec passage au suivant en un clic.</p>
-      </div>
-      <div class="card">
-        <div class="card-title gold">🔊 BoostAudio Pro</div>
-        <p>Amplification claire des voix et synchronisation audio précise.</p>
-      </div>
-    </section>
+    <div class="step">
+        <div class="step-title"><span class="step-num">2</span> Autorisez l'exécution</div>
+        <p>Si l'écran bleu <strong>Windows SmartScreen</strong> apparaît, cliquez sur <strong>Informations complémentaires</strong> puis sur <strong>Exécuter quand même</strong>.</p>
+    </div>
 
-    <section class="install-box">
-      <div class="install-header">
-        <h2>Comment installer R.L pl🫦yer sur Windows ?</h2>
-        <span class="os-badge">Windows 10 &amp; 11 (64-bit) uniquement</span>
-      </div>
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-head"><span class="step-num">1</span><span>Téléchargez l'installeur</span></div>
-          <p>Cliquez sur le bouton bleu ci-dessus pour obtenir <strong>Setup_RL_Player.exe</strong> (75,1 Mo).</p>
-        </div>
-        <div class="step-item">
-          <div class="step-head"><span class="step-num">2</span><span>Autorisez l'exécution</span></div>
-          <p>Si l'écran bleu <strong>Windows SmartScreen</strong> apparaît, cliquez sur <strong>Informations complémentaires</strong> puis sur <strong>Exécuter quand même</strong>.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-head"><span class="step-num">3</span><span>Installation automatique</span></div>
-          <p>Suivez l'assistant en 1 clic. Aucun composant externe n'est requis sur votre PC.</p>
-        </div>
-      </div>
-    </section>
+    <div class="step">
+        <div class="step-title"><span class="step-num">3</span> Installation automatique</div>
+        <p>Suivez l'assistant en 1 clic. Aucun composant externe n'est requis sur votre PC.</p>
+    </div>
+</section>
 
-    <footer>
-      © 2026 R.L pl🫦yer • Version v1.0 • rl-player-app
-    </footer>
-  </main>
+<footer>
+    © 2026 R.L pl🫦yer • Version v1.0 • rl-player-app
+</footer>
+
 </body>
 </html>
